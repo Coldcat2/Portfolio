@@ -4,49 +4,41 @@ body {
     background-repeat: no-repeat;
     background-position: right;
     background-size: cover;
-    background-attachment: fixed;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; 
-    /* background-color: rgb(160, 158, 158);    */
     display: grid;
-    grid-template-columns: 250px auto;
+    grid-template-columns: 1fr auto;
     grid-template-rows: auto auto auto;
     grid-template-areas: 
         "nav nav"
         "main   main"
+        "section section"
         "footer footer"
 }
 
 header { grid-area: header;
-        /* background-color: lightgray; */
         color: rgb(247, 246, 246);
         font-size: clamp(1.25rem, 5vw, 2.5rem);
-        /* margin: 15px; */
-        /* padding: 7px; */
         border-radius: 8px;
         background: rgba(255, 255, 255, 0.34);
         box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
         backdrop-filter: blur(3px);
         border: 1px solid rgba(255, 255, 255, 0.24);
-        /* text-align: left; */
 }
 nav { grid-area: nav;
-    /* position: fixed; */
-    background: rgba(255, 255, 255, 0.34);
+    background: rgba(146, 146, 146, 0.34);
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     backdrop-filter: blur(3px);
     border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 8px;
-    /* padding: 13px; */
     margin-left: 20px;
-    font-size: 1.5rem;
-    /* height: 50px; */
+    font-size: 2rem;
     margin: 1%;
-    /* justify-content: center; */
-    /* max-width: 70%; */
+    padding-top: 0.2%;
+    padding-bottom: 0.2%;
+    padding-left: 0.5%;
 }
 main { grid-area: main;
-    /* display: flex; */
-    font-size: clamp(2.5rem, 3vw, 8rem);
+    font-size: clamp(1rem, 3vw, 10rem);
     position: absolute;
     padding: 1%;
     top: 40%;
@@ -54,32 +46,6 @@ main { grid-area: main;
 }
 footer { grid-area: footer;
 } 
-
-@media (max-width: 500px) {
-    body {
-        background-position-x: -700px;
-    }
-    header {
-        padding: 5px;
-        margin: 10px;
-        font-size: 1rem;
-    }
-    main {
-        font-size: 2.5rem;
-        top: 70%;
-        left: 10%;
-    }
-}
-
-@media (max-height: 500px) {
-    body {
-        background-position-y: 25%;
-    }
-    main {
-        font-size: 3rem;
-        left: 15%;
-    }
-}
 
 .topnav #myLinks {
   display: none;
@@ -122,8 +88,108 @@ footer { grid-area: footer;
   font-size: 1.125rem;
 }
 
-.active {
-  background-color: #04AA6D;
-  color: white;
-  max-width: 20%;
+section { grid-area: section;
+    background-color: rgb(26, 26, 26);
+    color: white;
+
+    width: 100%;
+    min-height: 100vh;
+    top: 75%;
+
+    box-sizing: border-box;
+    padding: 100px 5% 50px;
+
+    /* Slanted top edge */
+    clip-path: polygon(
+        0 0,
+        100% 12%,
+        100% 100%,
+        0 100%
+    );
+
+    position: relative;
+}
+
+.scroll {
+    position: fixed;
+    z-index: 0;
+    left: 50%;
+    animation: disappear linear forwards;
+    animation-timeline: scroll(root);
+    animation-range: 95% 100%;
+}
+
+@keyframes disappear {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+.bnd {
+    position: absolute;
+    top: 40%;
+    left: 10%;
+    border-radius: 20px;
+}
+.vidtext {
+    position: absolute;
+    top: 47%;
+    left: 55%;
+    font-size: 3rem;
+    width: 450px;
+}
+
+.disclaimer {
+    position: absolute;
+    top: 76%;
+    color: rgba(255, 0, 0, 0.644);
+    left: 10%;
+    font-size: 1rem;
+}
+
+
+@media (max-width: 500px) {
+    body {
+        background-position-x: -700px;
+    }
+    header {
+        padding: 5px;
+        margin: 10px;
+        font-size: 1rem;
+    }
+    nav {
+        margin: 10px;
+    }
+    main {
+        font-size: 2.5rem;
+        top: 70%;
+        left: 10%;
+    }
+    section {
+        top: 79%;
+        clip-path: polygon(
+        0 0,
+        150% 12%,
+        100% 100%,
+        0 100%
+    )
+    }
+    .scroll{
+        bottom: 1.7%;
+    }
+    .bnd {
+        width: 20rem;
+    }
+    .vidtext {
+        font-size: 1.5rem;
+        width: fit-content;
+        position: absolute;
+        left: 19%;
+        top: 29%;
+    }
+    .disclaimer {
+        top: 61%;
+        font-size: 0.8rem;
+    }
 }
